@@ -1,0 +1,58 @@
+:root {
+  --bg: #f2efe7;
+  --bg-strong: #ece5d8;
+  --surface: rgba(255, 252, 245, 0.82);
+  --surface-strong: #fff9ef;
+  --surface-muted: #f5ecdc;
+  --border: rgba(71, 55, 34, 0.16);
+  --border-strong: rgba(71, 55, 34, 0.28);
+  --text: #2d2418;
+  --text-muted: #6a5a46;
+  --accent: #1c7c54;
+  --accent-strong: #155f41;
+  --danger: #9f3e2f;
+  --shadow: 0 18px 40px rgba(71, 55, 34, 0.12);
+  --font-body: 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', serif;
+  --font-mono: 'SFMono-Regular', 'Consolas', monospace;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(28, 124, 84, 0.12), transparent 30%),
+    radial-gradient(circle at top right, rgba(159, 62, 47, 0.1), transparent 26%),
+    linear-gradient(180deg, #f8f4ec 0%, var(--bg) 100%);
+  font-family: var(--font-body);
+  font-synthesis: none;
+  line-height: 1.5;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+code {
+  font-family: var(--font-mono);
+}
