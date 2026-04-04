@@ -11,13 +11,11 @@ import type { GameState, Move, MoveRecord, Player, Size } from '../game/types'
 export interface AppConfig {
   mode: 'human-vs-human' | 'human-vs-ai' | 'ai-vs-ai'
   humanPlayer: Player
-  showAnalysis: boolean
 }
 
 const DEFAULT_CONFIG: AppConfig = {
   mode: 'human-vs-ai',
   humanPlayer: 'X',
-  showAnalysis: true,
 }
 
 function isHumanTurn(config: AppConfig, player: Player): boolean {
@@ -56,8 +54,6 @@ export function useGameController() {
   const [highlightedMove, setHighlightedMove] = useState<Move | null>(null)
 
   const currentPlayerIsHuman = isHumanTurn(config, state.currentPlayer)
-  const analysis = config.showAnalysis ? solver.analyze(state) : null
-  const suggestedMove = config.showAnalysis ? analysis?.chosenMove ?? null : null
 
   const resetGame = () => {
     const initial = createInitialState()
@@ -132,7 +128,6 @@ export function useGameController() {
   }, [currentPlayerIsHuman, state])
 
   return {
-    analysis,
     config,
     currentPlayerIsHuman,
     handleSquareClick,
@@ -144,7 +139,6 @@ export function useGameController() {
     selectedSize,
     setSelectedSize,
     state,
-    suggestedMove,
     updateConfig,
   }
 }

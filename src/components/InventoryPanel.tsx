@@ -60,6 +60,9 @@ export function InventoryPanel({
                       onClick={() => onSelectSize(size)}
                       type="button"
                     >
+                      <span className="stone-preview" aria-hidden="true">
+                        <span className={`inventory-stone player-${player.toLowerCase()} size-${size}`}></span>
+                      </span>
                       <span>{size}</span>
                       <strong>{remaining}</strong>
                     </button>

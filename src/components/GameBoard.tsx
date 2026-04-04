@@ -1,12 +1,11 @@
-import { BOARD_COORDINATES, getTopPiece } from '../game/rules'
+import { BOARD_COORDINATES } from '../game/rules'
 import type { Board, Move, Size } from '../game/types'
 
 interface GameBoardProps {
   board: Board
   onSquareClick: (cellIndex: number) => void
   highlightedMove: Move | null
-  suggestedMove: Move | null
-  selectedSize: Size
+  statusText: string
 }
 
 function pieceClassName(player: 'X' | 'O', size: Size, isTop: boolean): string {
@@ -22,25 +21,22 @@ export function GameBoard({
   board,
   onSquareClick,
   highlightedMove,
-  suggestedMove,
-  selectedSize,
+  statusText,
 }: GameBoardProps) {
   return (
     <section className="panel board-panel">
       <div className="panel-header">
         <h2>Board</h2>
-        <p className="panel-note">Selected stone: {selectedSize}</p>
+        <p className="panel-note">{statusText}</p>
       </div>
 
       <div className="board-grid" role="grid" aria-label="3 by 3 game board">
         {board.map((cell, cellIndex) => {
-          const top = getTopPiece(cell)
           const stackText =
             cell.length === 0
               ? 'Empty'
               : cell.map((piece) => `${piece.player} ${piece.size}`).join(' > ')
           const isHighlighted = highlightedMove?.cellIndex === cellIndex
-          const isSuggested = suggestedMove?.cellIndex === cellIndex
 
           return (
             <button
@@ -48,7 +44,6 @@ export function GameBoard({
               className={[
                 'board-cell',
                 isHighlighted ? 'is-highlighted' : '',
-                isSuggested ? 'is-suggested' : '',
               ]
                 .filter(Boolean)
                 .join(' ')}
@@ -58,9 +53,7 @@ export function GameBoard({
             >
               <span className="cell-coordinate">{BOARD_COORDINATES[cellIndex]}</span>
               <span className="stack-visual" aria-hidden="true">
-                {cell.length === 0 ? (
-                  <span className="empty-slot">Empty</span>
-                ) : (
+                {cell.length > 0 ? (
                   cell.map((piece, index) => (
                     <span
                       key={`${piece.player}-${piece.size}-${index}`}
@@ -70,15 +63,9 @@ export function GameBoard({
                         index === cell.length - 1,
                       )}
                       style={{ transform: `translateY(${(cell.length - index - 1) * 6}px)` }}
-                    >
-                      {piece.player}
-                    </span>
+                    ></span>
                   ))
-                )}
-              </span>
-              <span className="stack-meta">
-                <span>{top ? `${top.player} ${top.size}` : 'No visible stone'}</span>
-                <span>{cell.length} in stack</span>
+                ) : null}
               </span>
             </button>
           )

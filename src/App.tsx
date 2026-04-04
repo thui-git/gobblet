@@ -2,64 +2,69 @@ import './App.css'
 import { ControlPanel } from './components/ControlPanel'
 import { GameBoard } from './components/GameBoard'
 import { InventoryPanel } from './components/InventoryPanel'
-import { MoveHistory } from './components/MoveHistory'
-import { StatusPanel } from './components/StatusPanel'
 import { useGameController } from './hooks/useGameController'
+
+function resultLabel(result: 'ongoing' | 'draw' | 'X-win' | 'O-win', currentPlayer: 'X' | 'O') {
+  if (result === 'X-win') {
+    return 'X wins'
+  }
+
+  if (result === 'O-win') {
+    return 'O wins'
+  }
+
+  if (result === 'draw') {
+    return 'Draw'
+  }
+
+  return `${currentPlayer} to move`
+}
 
 function App() {
   const controller = useGameController()
+  const boardStatus = resultLabel(controller.result, controller.state.currentPlayer)
 
   return (
-    <div className="app-shell">
-      <header className="hero-panel">
-        <div>
-          <p className="eyebrow">Exact Solver</p>
-          <h1>Stack Tic-Tac-Toe</h1>
-          <p className="hero-copy">
-            A custom 3x3 stone-stacking variant with perfect-play analysis in
-            the browser.
-          </p>
-        </div>
-        <div className="hero-badges">
-          <span>React + TypeScript</span>
-          <span>Minimax + alpha-beta</span>
-          <span>No backend</span>
-        </div>
+    <div className="app-shell"> 
+      <header className="topbar">
+        <h1>Stack Tic-Tac-Toe</h1>
+        <p className="rules-copy">
+          A variant of Tic-Tac-Toe. New rules:
+          <br />
+          (1) Each player has 2 big stones, 2 medium stones, and 3 small stones.
+          <br />
+          (2) Player can place a stone onto an empty cell or on top of an
+          opponent&apos;s smaller stone.
+          <br />
+          (3) The first player to get 3 in a row wins.
+        </p>
       </header>
 
       <main className="layout-grid">
         <section className="main-column">
+          {controller.illegalMoveMessage ? (
+            <p className="board-message">{controller.illegalMoveMessage}</p>
+          ) : null}
+          <GameBoard
+            board={controller.state.board}
+            onSquareClick={controller.handleSquareClick}
+            highlightedMove={controller.highlightedMove}
+            statusText={boardStatus}
+          />
+        </section>
+
+        <aside className="side-column">
           <ControlPanel
             config={controller.config}
             onConfigChange={controller.updateConfig}
             onReset={controller.resetGame}
           />
-          <StatusPanel
-            result={controller.result}
-            currentPlayer={controller.state.currentPlayer}
-            selectedSize={controller.selectedSize}
-            onSelectSize={controller.setSelectedSize}
-            currentPlayerIsHuman={controller.currentPlayerIsHuman}
-            illegalMoveMessage={controller.illegalMoveMessage}
-            analysis={controller.analysis}
-          />
-          <GameBoard
-            board={controller.state.board}
-            onSquareClick={controller.handleSquareClick}
-            highlightedMove={controller.highlightedMove}
-            suggestedMove={controller.suggestedMove}
-            selectedSize={controller.selectedSize}
-          />
-        </section>
-
-        <aside className="side-column">
           <InventoryPanel
             state={controller.state}
             selectedSize={controller.selectedSize}
             onSelectSize={controller.setSelectedSize}
             currentPlayerIsHuman={controller.currentPlayerIsHuman}
           />
-          <MoveHistory entries={controller.history} />
         </aside>
       </main>
     </div>

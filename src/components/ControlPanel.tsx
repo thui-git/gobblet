@@ -32,11 +32,11 @@ export function ControlPanel({
       <div className="panel-header">
         <h2>Game Setup</h2>
         <button className="secondary-button" onClick={onReset} type="button">
-          New Game
+          Reset
         </button>
       </div>
 
-      <div className="control-grid">
+      <div className="control-grid compact-grid">
         <label className="field">
           <span>Mode</span>
           <select
@@ -64,20 +64,6 @@ export function ControlPanel({
             <option value="X">Play as X</option>
             <option value="O">Play as O</option>
           </select>
-        </label>
-
-        <label className="checkbox-field">
-          <input
-            checked={config.showAnalysis}
-            onChange={(event) =>
-              onConfigChange({
-                ...config,
-                showAnalysis: event.target.checked,
-              })
-            }
-            type="checkbox"
-          />
-          <span>Show exact analysis hints</span>
         </label>
       </div>
     </section>
