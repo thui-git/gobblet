@@ -20,6 +20,37 @@ npm run dev
 npm run build
 ```
 
+## Lean 4 formalization
+
+A Lean 4 proof package is included at the project root.
+
+```bash
+~/.elan/bin/lake build
+```
+
+Key files:
+
+- [`GobbletProof/Game.lean`](./GobbletProof/Game.lean): formal game rules and strategy checker
+- [`GobbletProof/StrategyData.lean`](./GobbletProof/StrategyData.lean): generated winning-strategy witness graph
+- [`GobbletProof/Proof.lean`](./GobbletProof/Proof.lean): theorems
+
+Main theorems:
+
+- `GobbletProof.rootMove_is_medium_A1`
+- `GobbletProof.winningStrategy_is_a_win`
+
+The proof works by:
+
+- formalizing the game rules in Lean
+- generating a finite strategy graph from the exact TypeScript solver
+- checking in Lean that the graph covers every legal `O` response and always ends in `X` winning
+
+To regenerate the witness graph from the current TypeScript solver:
+
+```bash
+node scripts/generate-lean-strategy.cjs
+```
+
 ## Run the game-logic tests
 
 The tests live in [`src/game/engine.test.ts`](./src/game/engine.test.ts). This project keeps the scaffold unchanged, so there is no extra test script wired into `package.json`. You can still compile and run the tests with the built-in Node test runner:
