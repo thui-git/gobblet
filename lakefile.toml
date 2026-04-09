@@ -1,0 +1,6 @@
+name = "gobbletproof"
+version = "0.1.0"
+defaultTargets = ["GobbletProof"]
+
+[[lean_lib]]
+name = "GobbletProof"
